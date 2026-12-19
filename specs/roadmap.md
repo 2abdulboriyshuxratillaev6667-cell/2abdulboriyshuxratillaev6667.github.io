@@ -19,10 +19,10 @@
 - [x] Make menu items easy to tap and read on a phone.
 
 ## Phase 3 — Dish details
-- [ ] Open a dish details screen from the menu list.
-- [ ] Show the dish photo, name, description, price in UZS, and preparation
+- [x] Open a dish details screen from the menu list.
+- [x] Show the dish photo, name, description, price in UZS, and preparation
       time when available.
-- [ ] Provide a clear way back to the menu.
+- [x] Provide a clear way back to the menu.
 
 ## Phase 4 — Booking details
 - [ ] Open the booking form from the Home screen.
