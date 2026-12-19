@@ -18,8 +18,8 @@
 
 ## Task group 2 - Cancel a booking
 1. Give each saved booking a Cancel action.
-2. Ask for confirmation in a native dialog with Cancel and Cancel booking
-   actions before changing local storage.
+2. Ask for confirmation in a React Native Modal styled from the active theme,
+   with Cancel and Cancel booking actions before changing local storage.
 3. On confirmation, remove only the selected booking from the stored array and
    preserve every other saved booking.
 4. Update the visible list only after the AsyncStorage write succeeds. Show the

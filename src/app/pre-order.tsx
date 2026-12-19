@@ -5,7 +5,9 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { menuItems } from '@/data/menu-items';
 import { useBookingDraft, type BookingDetails } from '@/context/booking-draft-context';
+import { getOnPrimaryColor, useTheme } from '@/context/theme-context';
 import type { MenuItem } from '@/models/menu-item';
+import { useThemedStyles } from '@/context/themed-styles';
 
 const categories = Array.from(new Set(menuItems.map((item) => item.category)));
 const TWO_HOURS_IN_MILLISECONDS = 2 * 60 * 60 * 1000;
@@ -32,6 +34,8 @@ function DishQuantityRow({
   disabled: boolean;
   onChangeQuantity: (change: number) => void;
 }) {
+  const styles = useThemedStyles(baseStyles);
+  const { theme, themeId } = useTheme();
   return (
     <View style={styles.dishCard}>
       <View style={styles.dishInfo}>
@@ -50,7 +54,13 @@ function DishQuantityRow({
             (disabled || quantity === 0) && styles.quantityButtonDisabled,
             pressed && styles.pressed,
           ]}>
-          <Text style={styles.quantityButtonText}>-</Text>
+          <Text
+            style={[
+              styles.quantityButtonText,
+              { color: disabled ? theme.text : getOnPrimaryColor(themeId) },
+            ]}>
+            -
+          </Text>
         </Pressable>
         <Text accessibilityLabel={`${quantity} ${item.name}`} style={styles.quantityText}>
           {quantity}
@@ -66,7 +76,13 @@ function DishQuantityRow({
             disabled && styles.quantityButtonDisabled,
             pressed && styles.pressed,
           ]}>
-          <Text style={styles.quantityButtonText}>+</Text>
+          <Text
+            style={[
+              styles.quantityButtonText,
+              { color: disabled ? theme.text : getOnPrimaryColor(themeId) },
+            ]}>
+            +
+          </Text>
         </Pressable>
       </View>
     </View>
@@ -74,6 +90,8 @@ function DishQuantityRow({
 }
 
 export default function PreOrderScreen() {
+  const styles = useThemedStyles(baseStyles);
+  const { theme } = useTheme();
   const { bookingDetails, preOrderItems, setPreOrderItems } = useBookingDraft();
   const [handoffMessage, setHandoffMessage] = useState('');
 
@@ -233,7 +251,13 @@ export default function PreOrderScreen() {
                 preOrderItems.length === 0 && styles.disabledButton,
                 pressed && styles.pressed,
               ]}>
-              <Text style={styles.primaryButtonText}>Continue with pre-order</Text>
+              <Text
+                style={[
+                  styles.primaryButtonText,
+                  preOrderItems.length === 0 && { color: theme.text },
+                ]}>
+                Continue with pre-order
+              </Text>
             </Pressable>
             <Pressable
               accessibilityRole="button"
@@ -255,7 +279,7 @@ export default function PreOrderScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#FBF8F2' },
   content: { width: '100%', maxWidth: 560, alignSelf: 'center', padding: 24, gap: 16 },
   screenTitle: { color: '#28231D', fontSize: 28, fontWeight: '700' },

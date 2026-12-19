@@ -2,6 +2,7 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useThemedStyles } from '@/context/themed-styles';
 import { LOCAL_PHOTO_PLACEHOLDER, menuItems } from '@/data/menu-items';
 import type { MenuItem } from '@/models/menu-item';
 
@@ -12,6 +13,7 @@ function formatPriceUzs(priceUzs: number) {
 }
 
 function MenuCard({ item }: { item: MenuItem }) {
+  const styles = useThemedStyles(baseStyles);
   return (
     <Pressable
       accessibilityRole="button"
@@ -37,6 +39,7 @@ function MenuCard({ item }: { item: MenuItem }) {
 }
 
 export default function MenuScreen() {
+  const styles = useThemedStyles(baseStyles);
   return (
     <SafeAreaView style={styles.safeArea}>
       <ScrollView contentContainerStyle={styles.content}>
@@ -60,7 +63,7 @@ export default function MenuScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#FBF8F2' },
   content: { width: '100%', maxWidth: 560, alignSelf: 'center', padding: 24, gap: 16 },
   title: { color: '#28231D', fontSize: 30, fontWeight: '700' },

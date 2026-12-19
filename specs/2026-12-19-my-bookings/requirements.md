@@ -19,7 +19,8 @@ Let guests view and cancel bookings saved on the current device.
 - Sort upcoming bookings before past bookings. Sort bookings by date and time
   within each group, earliest first.
 - Provide a Cancel action for each saved booking. Before removing one, show a
-  native confirmation dialog with Cancel and Cancel booking actions.
+  React Native Modal using the active theme, with Cancel and Cancel booking
+  actions. Dismissing the modal leaves the booking unchanged.
 - After confirmation, remove only that booking from the stored array and
   preserve all other bookings.
 - Update the visible list only after the storage write succeeds. When the last

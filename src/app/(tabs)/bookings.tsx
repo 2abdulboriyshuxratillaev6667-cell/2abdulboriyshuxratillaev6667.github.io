@@ -1,10 +1,12 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useRef, useState } from 'react';
-import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import type { Booking, PreOrderItem } from '@/context/booking-draft-context';
+import { getOnPrimaryColor, useTheme } from '@/context/theme-context';
+import { useThemedStyles } from '@/context/themed-styles';
 import { menuItems } from '@/data/menu-items';
 
 const BOOKINGS_STORAGE_KEY = '@silk-road-kitchen/bookings';
@@ -73,11 +75,14 @@ function formatPriceUzs(priceUzs: number) {
 }
 
 export default function BookingsScreen() {
+  const styles = useThemedStyles(baseStyles);
+  const { theme, themeId } = useTheme();
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [cancellingBookingId, setCancellingBookingId] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState('');
   const [retryAction, setRetryAction] = useState<RetryAction>(null);
+  const [bookingToCancel, setBookingToCancel] = useState<Booking | null>(null);
   const pendingCancellationId = useRef<string | null>(null);
 
   const loadBookings = useCallback(async (isActive: () => boolean = () => true) => {
@@ -140,18 +145,14 @@ export default function BookingsScreen() {
   }
 
   function askToCancel(booking: Booking) {
-    Alert.alert(
-      'Cancel booking?',
-      `Cancel the booking for ${booking.guestName} on ${booking.date} at ${booking.time}?`,
-      [
-        { text: 'Cancel', style: 'cancel' },
-        {
-          text: 'Cancel booking',
-          style: 'destructive',
-          onPress: () => void cancelBooking(booking.id),
-        },
-      ],
-    );
+    setBookingToCancel(booking);
+  }
+
+  function confirmCancellation() {
+    if (!bookingToCancel) return;
+    const bookingId = bookingToCancel.id;
+    setBookingToCancel(null);
+    void cancelBooking(bookingId);
   }
 
   function retry() {
@@ -205,6 +206,47 @@ export default function BookingsScreen() {
           />
         ))}
       </ScrollView>
+
+      <Modal
+        visible={bookingToCancel !== null}
+        transparent
+        animationType="fade"
+        onRequestClose={() => setBookingToCancel(null)}>
+        <View style={styles.modalBackdrop}>
+          <View style={[styles.modalCard, { backgroundColor: theme.surface, borderColor: theme.border }]}>
+            <Text accessibilityRole="header" style={[styles.modalTitle, { color: theme.text }]}>
+              Cancel booking?
+            </Text>
+            <Text style={[styles.modalMessage, { color: theme.text }]}>
+              {bookingToCancel
+                ? `Cancel the booking for ${bookingToCancel.guestName} on ${bookingToCancel.date} at ${bookingToCancel.time}?`
+                : ''}
+            </Text>
+            <View style={styles.modalActions}>
+              <Pressable
+                accessibilityRole="button"
+                onPress={() => setBookingToCancel(null)}
+                style={({ pressed }) => [
+                  styles.modalCancelButton,
+                  { borderColor: theme.border },
+                  pressed && styles.pressed,
+                ]}>
+                <Text style={[styles.modalCancelText, { color: theme.text }]}>Cancel</Text>
+              </Pressable>
+              <Pressable
+                accessibilityRole="button"
+                onPress={confirmCancellation}
+                style={({ pressed }) => [
+                  styles.modalConfirmButton,
+                  { backgroundColor: theme.primary },
+                  pressed && styles.pressed,
+                ]}>
+                <Text style={[styles.modalConfirmText, { color: getOnPrimaryColor(themeId) }]}>Cancel booking</Text>
+              </Pressable>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </SafeAreaView>
   );
 }
@@ -218,6 +260,7 @@ function BookingCard({
   isBusy: boolean;
   onCancel: () => void;
 }) {
+  const styles = useThemedStyles(baseStyles);
   const subtotalUzs = booking.preOrderItems.reduce(
     (total, item) => total + item.quantity * item.unitPriceUzs,
     0,
@@ -278,6 +321,7 @@ function BookingCard({
 }
 
 function BookingDetail({ label, value }: { label: string; value: string }) {
+  const styles = useThemedStyles(baseStyles);
   return (
     <View style={styles.detailRow}>
       <Text style={styles.secondaryText}>{label}</Text>
@@ -286,7 +330,7 @@ function BookingDetail({ label, value }: { label: string; value: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#FBF8F2' },
   content: { width: '100%', maxWidth: 560, alignSelf: 'center', padding: 24, gap: 16 },
   title: { color: '#28231D', fontSize: 30, fontWeight: '700' },
@@ -323,6 +367,15 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   retryButtonText: { color: '#FFFFFF', fontSize: 16, fontWeight: '700' },
+  modalBackdrop: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24, backgroundColor: 'rgba(0, 0, 0, 0.58)' },
+  modalCard: { width: '100%', maxWidth: 440, borderWidth: 1, borderRadius: 18, padding: 20, gap: 14 },
+  modalTitle: { fontSize: 21, fontWeight: '700' },
+  modalMessage: { fontSize: 16, lineHeight: 23 },
+  modalActions: { flexDirection: 'row', justifyContent: 'flex-end', flexWrap: 'wrap', gap: 10, marginTop: 4 },
+  modalCancelButton: { minHeight: 48, minWidth: 104, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderRadius: 12, paddingHorizontal: 14 },
+  modalCancelText: { fontSize: 16, fontWeight: '600' },
+  modalConfirmButton: { minHeight: 48, minWidth: 144, alignItems: 'center', justifyContent: 'center', borderRadius: 12, paddingHorizontal: 14 },
+  modalConfirmText: { fontSize: 16, fontWeight: '700', textAlign: 'center' },
   disabledButton: { opacity: 0.55 },
   pressed: { opacity: 0.75 },
 });

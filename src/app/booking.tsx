@@ -5,6 +5,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { illustrativeOpeningHours, mockTables } from '@/data/booking-options';
 import { useBookingDraft } from '@/context/booking-draft-context';
+import { getPlaceholderTextColor, useTheme } from '@/context/theme-context';
+import { useThemedStyles } from '@/context/themed-styles';
 
 type FieldName = 'guestName' | 'contact' | 'date' | 'time' | 'partySize';
 
@@ -96,6 +98,8 @@ function BookingField({
   quickSelects?: { label: string; value: string; selected: boolean; onSelect: () => void }[];
   onChangeText: (value: string) => void;
 }) {
+  const styles = useThemedStyles(baseStyles);
+  const { themeId } = useTheme();
   return (
     <View style={styles.field}>
       <Text style={styles.label}>{label}</Text>
@@ -129,6 +133,7 @@ function BookingField({
         value={value}
         onChangeText={onChangeText}
         placeholder={placeholder}
+        placeholderTextColor={getPlaceholderTextColor(themeId)}
         keyboardType={keyboardType}
         autoCapitalize={label === 'Guest name' ? 'words' : 'none'}
         style={[styles.input, error && styles.inputError]}
@@ -139,6 +144,7 @@ function BookingField({
 }
 
 export default function BookingEntryScreen() {
+  const styles = useThemedStyles(baseStyles);
   const { setBookingDetails, setPreOrderItems } = useBookingDraft();
   const [values, setValues] = useState<FormValues>({
     guestName: '',
@@ -291,7 +297,7 @@ export default function BookingEntryScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#FBF8F2' },
   content: { width: '100%', maxWidth: 560, alignSelf: 'center', padding: 24, gap: 16 },
   title: { color: '#28231D', fontSize: 30, fontWeight: '700' },

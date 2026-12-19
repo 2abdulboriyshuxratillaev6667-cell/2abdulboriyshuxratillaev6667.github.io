@@ -16,9 +16,9 @@
    latest, followed by past bookings ordered by date/time.
 6. Confirm loading is distinct from the empty state and that an empty saved
    array produces a clear empty state.
-7. Open the Cancel action and dismiss the native confirmation. Confirm the
+7. Open the Cancel action and dismiss the themed Modal. Confirm the
    booking remains visible and stored.
-8. Confirm cancellation in the native dialog. Confirm only the selected
+8. Confirm cancellation in the themed Modal. Confirm only the selected
    booking is removed from AsyncStorage and the list updates only after the
    write succeeds.
 9. Cancel the last booking and confirm the empty state appears.

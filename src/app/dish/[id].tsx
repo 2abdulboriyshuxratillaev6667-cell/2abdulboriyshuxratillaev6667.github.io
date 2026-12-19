@@ -2,6 +2,7 @@ import { Stack, useLocalSearchParams } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
+import { useThemedStyles } from '@/context/themed-styles';
 import { LOCAL_PHOTO_PLACEHOLDER, menuItems } from '@/data/menu-items';
 
 function formatPriceUzs(priceUzs: number) {
@@ -9,6 +10,7 @@ function formatPriceUzs(priceUzs: number) {
 }
 
 export default function DishDetailsScreen() {
+  const styles = useThemedStyles(baseStyles);
   const { id } = useLocalSearchParams<{ id: string }>();
   const item = menuItems.find((menuItem) => menuItem.id === id);
 
@@ -56,7 +58,7 @@ export default function DishDetailsScreen() {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#FBF8F2' },
   content: { width: '100%', maxWidth: 560, alignSelf: 'center', padding: 24, gap: 20 },
   photoPlaceholder: {
