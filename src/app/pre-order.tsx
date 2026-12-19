@@ -209,9 +209,17 @@ export default function PreOrderScreen() {
         </View>
 
         {handoffMessage ? (
-          <Text accessibilityRole="alert" style={styles.handoffMessage}>
-            {handoffMessage}
-          </Text>
+          <>
+            <Text accessibilityRole="alert" style={styles.handoffMessage}>
+              {handoffMessage}
+            </Text>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push('/booking-review')}
+              style={({ pressed }) => [styles.primaryButton, pressed && styles.pressed]}>
+              <Text style={styles.primaryButtonText}>Review booking</Text>
+            </Pressable>
+          </>
         ) : null}
 
         {canPreOrder ? (

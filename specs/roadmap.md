@@ -40,11 +40,11 @@
 - [x] Let the guest skip pre-ordering and continue with the reservation.
 
 ## Phase 6 — Booking confirmation and local saving
-- [ ] Review booking details and any pre-order before submission.
-- [ ] Save the confirmed booking on the current device with AsyncStorage.
-- [ ] Show a confirmation with date, time, party size, and itemized pre-order
+- [x] Review booking details and any pre-order before submission.
+- [x] Save the confirmed booking on the current device with AsyncStorage.
+- [x] Show a confirmation with date, time, party size, and itemized pre-order
       when present.
-- [ ] Handle a save failure with a clear message and a way to retry.
+- [x] Handle a save failure with a clear message and a way to retry.
 
 ## Phase 7 — My Bookings
 - [ ] Read and display bookings saved on the current device.
