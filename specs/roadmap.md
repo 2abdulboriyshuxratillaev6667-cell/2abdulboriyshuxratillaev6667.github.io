@@ -25,11 +25,11 @@
 - [x] Provide a clear way back to the menu.
 
 ## Phase 4 — Booking details
-- [ ] Open the booking form from the Home screen.
-- [ ] Collect guest name, phone/contact, date, time, and party size.
-- [ ] Validate required fields and show clear inline messages for missing or
+- [x] Open the booking form from the Home screen.
+- [x] Collect guest name, phone/contact, date, time, and party size.
+- [x] Validate required fields and show clear inline messages for missing or
       invalid values.
-- [ ] Keep date and time choices consistent with the opening hours and mock
+- [x] Keep date and time choices consistent with the opening hours and mock
       table data; do not imply live availability.
 
 ## Phase 5 — Optional pre-order
