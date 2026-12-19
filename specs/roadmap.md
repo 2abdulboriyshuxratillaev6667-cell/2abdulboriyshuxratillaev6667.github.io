@@ -47,10 +47,10 @@
 - [x] Handle a save failure with a clear message and a way to retry.
 
 ## Phase 7 — My Bookings
-- [ ] Read and display bookings saved on the current device.
-- [ ] Show booking details and itemized pre-order, when present.
-- [ ] Allow the guest to cancel a booking after a clear confirmation step.
-- [ ] Update local storage and the list after cancellation; show an empty state
+- [x] Read and display bookings saved on the current device.
+- [x] Show booking details and itemized pre-order, when present.
+- [x] Allow the guest to cancel a booking after a clear confirmation step.
+- [x] Update local storage and the list after cancellation; show an empty state
       when there are no bookings.
 
 ## Later, outside the MVP
