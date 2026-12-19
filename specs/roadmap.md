@@ -7,11 +7,11 @@
 > implementation begins. Each phase is a separate implementation slice.
 
 ## Phase 1 — App shell and Home
-- [ ] Remove the example code from the Expo template (`npm run reset-project`).
-- [ ] Set up tabs for Home, Menu, and My Bookings.
-- [ ] Build the Home screen with restaurant name, photo, opening hours, and
+- [x] Remove the example code from the Expo template (`npm run reset-project`).
+- [x] Set up tabs for Home, Menu, and My Bookings.
+- [x] Build the Home screen with restaurant name, photo, opening hours, and
       prominent “Book a table” and “View menu” actions.
-- [ ] Check that both actions navigate to the expected screens.
+- [x] Check that both actions navigate to the expected screens.
 
 ## Phase 2 — Menu list
 - [ ] Add local TypeScript mock menu data using the provisional `MenuItem` type.
