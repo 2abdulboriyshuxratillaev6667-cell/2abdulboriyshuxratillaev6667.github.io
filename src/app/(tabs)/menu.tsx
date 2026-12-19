@@ -1,4 +1,5 @@
-import { ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LOCAL_PHOTO_PLACEHOLDER, menuItems } from '@/data/menu-items';
@@ -6,13 +7,17 @@ import type { MenuItem } from '@/models/menu-item';
 
 const categories = Array.from(new Set(menuItems.map((item) => item.category)));
 
-function formatPrice(priceUzs: number) {
+function formatPriceUzs(priceUzs: number) {
   return `${priceUzs.toLocaleString('en-US')} UZS`;
 }
 
 function MenuCard({ item }: { item: MenuItem }) {
   return (
-    <View style={styles.itemCard}>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`${item.name}, ${formatPriceUzs(item.priceUzs)}`}
+      onPress={() => router.push({ pathname: '/dish/[id]', params: { id: item.id } })}
+      style={({ pressed }) => [styles.itemCard, pressed && styles.pressed]}>
       {item.photo === LOCAL_PHOTO_PLACEHOLDER ? (
         <View
           accessible
@@ -25,9 +30,9 @@ function MenuCard({ item }: { item: MenuItem }) {
       ) : null}
       <View style={styles.itemInfo}>
         <Text style={styles.itemName}>{item.name}</Text>
-        <Text style={styles.itemPrice}>{formatPrice(item.priceUzs)}</Text>
+        <Text style={styles.itemPrice}>{formatPriceUzs(item.priceUzs)}</Text>
       </View>
-    </View>
+    </Pressable>
   );
 }
 
@@ -92,4 +97,5 @@ const styles = StyleSheet.create({
   itemInfo: { flex: 1, gap: 8 },
   itemName: { color: '#28231D', fontSize: 18, fontWeight: '700' },
   itemPrice: { color: '#67351F', fontSize: 16, fontWeight: '600' },
+  pressed: { opacity: 0.75 },
 });
