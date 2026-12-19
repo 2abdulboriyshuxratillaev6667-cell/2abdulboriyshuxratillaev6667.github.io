@@ -14,9 +14,9 @@
 - [x] Check that both actions navigate to the expected screens.
 
 ## Phase 2 — Menu list
-- [ ] Add local TypeScript mock menu data using the provisional `MenuItem` type.
-- [ ] Show menu items grouped by category with photo, name, and price in UZS.
-- [ ] Make menu items easy to tap and read on a phone.
+- [x] Add local TypeScript mock menu data using the provisional `MenuItem` type.
+- [x] Show menu items grouped by category with photo, name, and price in UZS.
+- [x] Make menu items easy to tap and read on a phone.
 
 ## Phase 3 — Dish details
 - [ ] Open a dish details screen from the menu list.
