@@ -1,9 +1,18 @@
 import { Tabs } from 'expo-router';
 import { SymbolView } from 'expo-symbols';
 
+import { useTheme } from '@/context/theme-context';
+
 export default function TabLayout() {
+  const { theme } = useTheme();
   return (
-    <Tabs screenOptions={{ headerShown: false }}>
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: theme.primary,
+        tabBarInactiveTintColor: theme.text,
+        tabBarStyle: { backgroundColor: theme.surface, borderTopColor: theme.border },
+      }}>
       <Tabs.Screen
         name="index"
         options={{

@@ -6,6 +6,7 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useBookingDraft, type Booking, type BookingDetails } from '@/context/booking-draft-context';
 import { menuItems } from '@/data/menu-items';
+import { useThemedStyles } from '@/context/themed-styles';
 
 const BOOKINGS_STORAGE_KEY = '@silk-road-kitchen/bookings';
 
@@ -27,6 +28,7 @@ function createBooking(bookingDetails: BookingDetails, preOrderItems: Booking['p
 }
 
 export default function BookingReviewScreen() {
+  const styles = useThemedStyles(baseStyles);
   const { bookingDetails, preOrderItems, setConfirmedBooking } = useBookingDraft();
   const bookingForRetry = useRef<Booking | null>(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -152,6 +154,7 @@ export default function BookingReviewScreen() {
 }
 
 function ReviewRow({ label, value }: { label: string; value: string }) {
+  const styles = useThemedStyles(baseStyles);
   return (
     <View style={styles.reviewRow}>
       <Text style={styles.mutedText}>{label}</Text>
@@ -160,7 +163,7 @@ function ReviewRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#FBF8F2' },
   content: { width: '100%', maxWidth: 560, alignSelf: 'center', padding: 24, gap: 16 },
   title: { color: '#28231D', fontSize: 28, fontWeight: '700' },

@@ -4,12 +4,14 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { useBookingDraft } from '@/context/booking-draft-context';
 import { menuItems } from '@/data/menu-items';
+import { useThemedStyles } from '@/context/themed-styles';
 
 function formatPriceUzs(priceUzs: number) {
   return `${priceUzs.toLocaleString('en-US')} UZS`;
 }
 
 export default function BookingConfirmationScreen() {
+  const styles = useThemedStyles(baseStyles);
   const { confirmedBooking } = useBookingDraft();
 
   return (
@@ -63,6 +65,7 @@ export default function BookingConfirmationScreen() {
 }
 
 function ConfirmationRow({ label, value }: { label: string; value: string }) {
+  const styles = useThemedStyles(baseStyles);
   return (
     <View style={styles.reviewRow}>
       <Text style={styles.mutedText}>{label}</Text>
@@ -71,7 +74,7 @@ function ConfirmationRow({ label, value }: { label: string; value: string }) {
   );
 }
 
-const styles = StyleSheet.create({
+const baseStyles = StyleSheet.create({
   safeArea: { flex: 1, backgroundColor: '#FBF8F2' },
   content: { width: '100%', maxWidth: 560, alignSelf: 'center', padding: 24, gap: 16 },
   title: { color: '#28231D', fontSize: 28, fontWeight: '700' },
