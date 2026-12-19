@@ -40,9 +40,9 @@
    for correction.
 
 ## Task group 4 - Finish this phase without saving
-1. When all details are valid, show a clear message that the details passed
-   validation but the booking has not been saved or confirmed.
-2. Do not save a booking, open pre-order, or show live table availability.
+1. When all details are valid, retain the details in memory and open the Phase
+   5 pre-order step.
+2. Do not save a booking or show live table availability.
 
 ## Validation
 1. Run `npx tsc --noEmit` from the project root.
@@ -50,6 +50,6 @@
 3. Open the booking form from Home and check all five fields.
 4. Check missing and malformed input, contact digit count, time boundaries,
    and party sizes against the mock table capacities.
-5. Enter valid details and confirm the success message says that no booking has
-   been saved or confirmed.
+5. Enter valid details and confirm the Phase 5 pre-order step opens with the
+   details retained in memory. Confirm no booking has been saved or confirmed.
 6. Confirm the form uses no new dependency and does not claim live availability.

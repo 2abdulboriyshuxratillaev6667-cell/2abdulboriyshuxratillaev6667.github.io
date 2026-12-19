@@ -33,11 +33,11 @@
       table data; do not imply live availability.
 
 ## Phase 5 — Optional pre-order
-- [ ] Let a guest add menu items and quantities to their in-progress booking.
-- [ ] Show item names, quantities, unit prices, and the UZS subtotal.
-- [ ] Recommend pre-ordering when the booking is at least two hours away. For
+- [x] Let a guest add menu items and quantities to their in-progress booking.
+- [x] Show item names, quantities, unit prices, and the UZS subtotal.
+- [x] Recommend pre-ordering when the booking is at least two hours away. For
       bookings sooner than that, allow the reservation without a pre-order.
-- [ ] Let the guest skip pre-ordering and continue with the reservation.
+- [x] Let the guest skip pre-ordering and continue with the reservation.
 
 ## Phase 6 — Booking confirmation and local saving
 - [ ] Review booking details and any pre-order before submission.

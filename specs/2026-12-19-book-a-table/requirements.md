@@ -27,8 +27,9 @@ that a table is reserved or saving a booking in this phase.
 - Show the temporary schedule and table-capacity guidance with a clear notice
   that these values are illustrative and awaiting confirmation.
 - Display clear inline validation errors for missing and invalid values.
-- On valid input, show a clear message that the details are valid but the
-  booking has not been saved or confirmed.
+- On valid input, retain the details in memory and continue to the Phase 5
+  pre-order step.
+- Do not save or confirm a booking in Phase 4.
 - Keep text readable and controls easy to use on a phone.
 - Use local mock data and existing project dependencies only.
 
@@ -55,8 +56,8 @@ hours or availability.
 - Party size is required and must be a whole number from 1 through 6.
 - Errors appear next to the relevant fields and clear when the value is
   corrected.
-- Valid submission displays a message such as: "Details are valid. Your booking
-  has not been saved or confirmed yet."
+- Valid submission retains the details in memory and opens the Phase 5
+  pre-order step. Phase 4 does not save or confirm the booking.
 
 ## Out of scope
 - Saving or confirming a booking, including AsyncStorage.

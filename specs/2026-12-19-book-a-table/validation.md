@@ -22,9 +22,9 @@
    are within 11:00-22:30 at 30-minute intervals.
 10. Confirm party sizes from 1 through 6 pass and zero, fractions, and values
    over 6 fail.
-11. Submit valid details and confirm a message says the booking is not saved or
-    confirmed. Confirm no booking is written to storage and no live availability
-    is implied.
+11. Submit valid details and confirm the Phase 5 pre-order step opens with the
+    booking details retained in memory. Confirm no booking is saved or confirmed
+    and no live availability is implied.
 
 ## Ready to merge when
 - The TypeScript check passes.

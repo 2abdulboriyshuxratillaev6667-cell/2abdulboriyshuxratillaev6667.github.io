@@ -1,8 +1,10 @@
 import { useState } from 'react';
+import { router } from 'expo-router';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { illustrativeOpeningHours, mockTables } from '@/data/booking-options';
+import { useBookingDraft } from '@/context/booking-draft-context';
 
 type FieldName = 'guestName' | 'contact' | 'date' | 'time' | 'partySize';
 
@@ -137,6 +139,7 @@ function BookingField({
 }
 
 export default function BookingEntryScreen() {
+  const { setBookingDetails, setPreOrderItems } = useBookingDraft();
   const [values, setValues] = useState<FormValues>({
     guestName: '',
     contact: '',
@@ -145,7 +148,6 @@ export default function BookingEntryScreen() {
     partySize: '',
   });
   const [errors, setErrors] = useState<FormErrors>({});
-  const [successMessage, setSuccessMessage] = useState('');
   const dateQuickSelects = [
     { label: 'Today', value: getDateAfterDays(0) },
     { label: 'Tomorrow', value: getDateAfterDays(1) },
@@ -156,7 +158,6 @@ export default function BookingEntryScreen() {
   function updateField(field: FieldName, value: string) {
     setValues((currentValues) => ({ ...currentValues, [field]: value }));
     setErrors((currentErrors) => ({ ...currentErrors, [field]: undefined }));
-    setSuccessMessage('');
   }
 
   function handleSubmit() {
@@ -201,10 +202,15 @@ export default function BookingEntryScreen() {
 
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length === 0) {
-      setValues((currentValues) => ({ ...currentValues, date: normalizedDate }));
-      setSuccessMessage('Details are valid. Your booking has not been saved or confirmed yet.');
-    } else {
-      setSuccessMessage('');
+      setBookingDetails({
+        guestName: values.guestName.trim(),
+        contact: values.contact.trim(),
+        date: normalizedDate,
+        time: values.time,
+        partySize,
+      });
+      setPreOrderItems([]);
+      router.push('/pre-order');
     }
   }
 
@@ -280,11 +286,6 @@ export default function BookingEntryScreen() {
           <Text style={styles.submitButtonText}>Check details</Text>
         </Pressable>
 
-        {successMessage ? (
-          <Text accessibilityRole="alert" style={styles.successText}>
-            {successMessage}
-          </Text>
-        ) : null}
       </ScrollView>
     </SafeAreaView>
   );
@@ -335,13 +336,5 @@ const styles = StyleSheet.create({
     marginTop: 4,
   },
   submitButtonText: { color: '#FFFFFF', fontSize: 18, fontWeight: '700' },
-  successText: {
-    color: '#2D5C39',
-    backgroundColor: '#E7F1E8',
-    borderRadius: 12,
-    padding: 14,
-    fontSize: 16,
-    lineHeight: 23,
-  },
   pressed: { opacity: 0.75 },
 });

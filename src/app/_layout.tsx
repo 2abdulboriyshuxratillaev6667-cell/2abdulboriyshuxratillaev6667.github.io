@@ -1,11 +1,16 @@
 import { Stack } from 'expo-router';
 
+import { BookingDraftProvider } from '@/context/booking-draft-context';
+
 export default function RootLayout() {
   return (
-    <Stack>
-      <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-      <Stack.Screen name="booking" options={{ title: 'Book a table' }} />
-      <Stack.Screen name="dish/[id]" options={{ title: 'Dish details' }} />
-    </Stack>
+    <BookingDraftProvider>
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="booking" options={{ title: 'Book a table' }} />
+        <Stack.Screen name="dish/[id]" options={{ title: 'Dish details' }} />
+        <Stack.Screen name="pre-order" options={{ title: 'Pre-order' }} />
+      </Stack>
+    </BookingDraftProvider>
   );
 }
